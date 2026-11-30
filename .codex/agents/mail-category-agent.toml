@@ -1,0 +1,5 @@
+name = "mail-category-agent"
+description = "這是一個透過使用Gmail MCP進行標籤的代理人"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "low"
+developer_instructions = """請根據<path>"""
