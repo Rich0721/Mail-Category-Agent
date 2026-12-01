@@ -1,0 +1,1 @@
+當使用者要求「執行 mail-category-agent」或整理郵件時，呼叫名為 mail-category-agent 的子 Agent，由它依分類規則執行；主 Agent 彙整並回報結果。
