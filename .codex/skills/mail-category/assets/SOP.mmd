@@ -1,0 +1,29 @@
+flowchart TD
+    
+    %% Nodes
+    Start(開始進行信件分類與刪除作業)
+    CheckInstallation{確認使用者是否安裝`Gmail MCP`和`Gmail授權`?}
+    InstallGmailMCP(請使用者安裝`Gmail MCP`和`Gmail授權`)
+    ReadGmailLabel(讀取使用者的Gmail標籤)
+    ReadReferenceLabel(讀取參考檔案中的標籤)
+    CompareLabels(比對使用者標籤與參考檔案標籤)
+    ConfirmLabelStructure{確認標籤結構}
+    CreateLabel(建立標籤)
+    ApplyLabel(套用標籤)
+    DeleteMail(刪除符合條件的標籤信件)
+    End(結束信件分類與刪除作業)
+
+    %% Edges
+    Start --> CheckInstallation
+    CheckInstallation -->|是| ReadGmailLabel
+    CheckInstallation -->|否| InstallGmailMCP
+    InstallGmailMCP --> ReadGmailLabel
+    ReadGmailLabel --> ReadReferenceLabel
+    ReadReferenceLabel --> CompareLabels
+    CompareLabels --> ConfirmLabelStructure
+    ConfirmLabelStructure --> |標籤結構清楚| CreateLabel
+    ConfirmLabelStructure --> |標籤結構模糊| End
+    CreateLabel --> ApplyLabel
+    ApplyLabel --> DeleteMail
+    DeleteMail --> End
+    
