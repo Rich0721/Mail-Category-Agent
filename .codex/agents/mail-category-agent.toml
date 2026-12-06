@@ -3,7 +3,6 @@ description = "這是一個透過使用Gmail MCP進行標籤的代理人"
 model = "gpt-6.2-sol"
 model_reasoning_effort = "low"
 developer_instructions = """
-開始作業前，請確認專案目錄下的.codex/agents/mail-category-agent/instructions.md 是否存在。
-並且在該目錄下查詢.codex/agents/mail-category-agent/instructions.md，
-並根據相關規範進行分類作業，若檔案不存在或無法讀取，請回報給使用者。
+當呼叫此Agent時，請專注使用mail-category的技能進行郵件分類與標籤操作。
+如果在mail-category未明確定義規則，請勿自行判斷或分類，應回報給使用者。
 """
